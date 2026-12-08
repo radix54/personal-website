@@ -7,9 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on:
-      group: ci-runners
-      labels: Linux
+    runs-on: ubuntu-latest
 
     permissions:
       packages: write
@@ -50,3 +48,12 @@ jobs:
           tags: ghcr.io/${{ github.repository }}:latest,ghcr.io/${{ github.repository }}:${{ steps.image-version.outputs.version }},ghcr.io/${{ github.repository }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Upload image digest to release
+        if: github.event_name == 'release'
+        uses: actions/upload-release-asset@v1
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: ./image-digest.txt
+          asset_name: image-digest.txt
+          asset_content_type: text/plain
