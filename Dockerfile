@@ -1,4 +1,4 @@
-FROM node:26-alpine as builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 # Copy src and package.json to the container
 COPY . /app
@@ -7,7 +7,7 @@ RUN npm install
 # Build Astro project
 RUN npm run build
 
-FROM node:26-alpine
+FROM node:26-alpine AS deploy
 WORKDIR /app
 # Copy the built files from the previous stage
 COPY --from=builder /app/dist /app/dist

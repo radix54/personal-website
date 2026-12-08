@@ -1,0 +1,78 @@
+
+---
+interface Props {
+  width?: number | string;
+  class?: string;
+}
+
+const { width = 400, class: className = "" } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 406 246"
+  width={width}
+  height="auto"
+  class={className}
+  role="img"
+  aria-label="NVIDIA CUDA logo"
+>
+  <!-- Outer border -->
+  <rect
+    x="19"
+    y="19"
+    width="368"
+    height="208"
+    rx="18"
+    fill="#000"
+    stroke="#000"
+    stroke-width="5"
+  />
+
+  <!-- Inner border -->
+  <rect
+    x="27"
+    y="27"
+    width="352"
+    height="192"
+    rx="12"
+    fill="none"
+    stroke="#fff"
+    stroke-width="4"
+  />
+
+  <!-- NVIDIA green logo background -->
+  <rect x="48" y="51" width="85" height="57" fill="#76B900" />
+
+  <!-- NVIDIA eye symbol -->
+  <g fill="none" stroke="#000" stroke-width="5">
+    <path d="M50 68 C72 48 101 52 123 75 C101 91 78 100 59 83" />
+    <path d="M61 71 C77 59 97 61 113 76 C97 87 80 91 69 81" />
+    <path d="M74 74 C83 67 95 69 101 77 C94 84 85 85 78 80" />
+  </g>
+  <circle cx="87" cy="77" r="7" fill="#000" />
+
+  <!-- NVIDIA wordmark -->
+  <text
+    x="144"
+    y="99"
+    fill="#fff"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="51"
+    font-weight="700"
+    letter-spacing="-2"
+  >NVIDIA</text>
+  <text x="347" y="101" fill="#fff" font-size="11">®</text>
+
+  <!-- CUDA wordmark -->
+  <text
+    x="102"
+    y="194"
+    fill="#fff"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="79"
+    font-weight="700"
+    letter-spacing="1"
+  >CUDA</text>
+  <text x="313" y="196" fill="#fff" font-size="12">®</text>
+</svg>

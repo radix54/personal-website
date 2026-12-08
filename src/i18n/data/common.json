@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "GitHub",
+      "name": "Git",
       "keywords": [
         "Version Control",
         "Collaboration",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "Git",
+      "name": "GitHub",
       "keywords": [
         "Version Control",
         "Collaboration",
@@ -128,6 +128,14 @@
         "Programming Language",
         "Concurrent Programming",
         "Web Development"
+      ]
+    },
+    {
+      "name": "CUDA",
+      "keywords": [
+        "Parallel Computing",
+        "GPU Programming",
+        "High-Performance Computing"
       ]
     },
     {
