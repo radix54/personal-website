@@ -1,7 +1,6 @@
 {
   "basics": {
     "label": "Computer Science Student",
-    "image": "/photo.jpeg",
     "email": "radicelorenzo@libero.it",
     "phone": "+39 340 122 6028",
     "url": "https://radicelorenzo.eu",
@@ -21,7 +20,7 @@
       "location_type": "On site",
       "location": "Trento, Italy",
       "url": "https://eagletrt.it",
-      "startDate": "2025-11-19",
+      "startDate": "2025-12",
       "summary": "Proud official member of the E-Agle Trento Racing Team, a student-only university team, which designs, builds and races a single-seater electric car in Formula SAE competitions.",
       "highlights": [
         "I have worked for a year as a Telemetry Technician in the E-Agle Trento Racing Team, developing the in-house telemetry system which allows the team to monitor the car's signals in real time during the tests and races."
@@ -189,7 +188,7 @@
   "languages": [
     {
       "language": "English",
-      "fluency": "C1"
+      "fluency": "B2"
     },
     {
       "language": "Italian",
@@ -253,10 +252,9 @@
     },
     {
       "name": "Healthcheck My Server",
-      "isActive": true,
+      "isActive": false,
       "description": "Healthcheck service to monitor the server uptime. It notifies when the server is unreachable and when it starts up.",
       "url": "https://github.com/radix54/healthcheck-my-server",
-      "github": "https://github.com/radix54/healthcheck-my-server",
       "highlights": [
         "Python",
         "Server Infrastructure",
@@ -289,7 +287,7 @@
     },
     {
       "name": "GPU_Stress",
-      "isActive": false,
+      "isActive": true,
       "description": "A program to stress an NVIDIA GPU as much as possible.",
       "url": "https://github.com/radix54/gpu-stress",
       "github": "https://github.com/radix54/gpu-stress",

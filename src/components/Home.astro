@@ -7,6 +7,7 @@ import Experience from "@/components/sections/Experience.astro";
 import Hero from "@/components/sections/Hero.astro";
 import Skills from "@/components/sections/Skills.astro";
 import Projects from "@/components/sections/Projects.astro";
+import Languages from "@/components/sections/Languages.astro";
 import Tail from "@/components/sections/Tail.astro";
 import KeyboardManager from "@/components/KeyboardManager.astro";
 import ThemeSwitch from "@/components/ThemeSwitch.astro";
@@ -37,6 +38,7 @@ const title = t("meta.title", { name, label });
 			<Education className="order-first" />
 			<Projects className="print:col-span-3" />
 			<Skills className="print:hidden" />
+			<Languages />
 		</div>
 		<Tail />
 	</main>

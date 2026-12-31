@@ -3,7 +3,7 @@ WORKDIR /app
 # Copy src and package.json to the container
 COPY . /app
 # Set up Node
-RUN npm install
+RUN npm ci
 # Build Astro project
 RUN npm run build
 

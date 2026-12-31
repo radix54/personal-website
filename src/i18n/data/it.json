@@ -1,7 +1,6 @@
 {
   "basics": {
     "label": "Studente di Informatica",
-    "image": "/photo.jpeg",
     "email": "radicelorenzo@libero.it",
     "phone": "+39 340 122 6028",
     "url": "https://radicelorenzo.eu",
@@ -21,8 +20,8 @@
       "location_type": "In loco",
       "location": "Trento, Italia",
       "url": "https://eagletrt.it",
-      "startDate": "2025-11-19",
-      "summary": "Orgogliosamente membro ufficiale di 'E-Agle Trento Racing Team, un team universitario composto esclusivamente da studenti, che progetta e costruisce una monoposto elettrica con cui gareggia nelle competizioni Formula SAE.",
+      "startDate": "2025-12",
+      "summary": "Orgogliosamente membro ufficiale di E-Agle Trento Racing Team, un team universitario composto esclusivamente da studenti, che progetta e costruisce una monoposto elettrica con cui gareggia nelle competizioni Formula SAE.",
       "highlights": [
         "Ho lavorato per un anno come telemetrista nell'E-Agle Trento Racing Team, sviluppando il sistema di telemetria interno che permette al team di monitorare i segnali della macchina in tempo reale durante i test e le gare."
       ],
@@ -30,7 +29,7 @@
         "Ho effettuato ricerche sull'ottimizzazione di una funzione che permette al sistema di telemetria di migliorare significativamente la deserializzazione dei messaggi ricevuti dalla macchina.",
         "Ho configurato da zero il Raspberry Pi 5 su cui gira il sistema di telemetria, installando e configurando il sistema operativo e tutti i pacchetti software necessari.",
         "Ho creato un overlay SPI to CAN completamente funzionante su un Raspberry Pi 5 per permettere al sistema di telemetria di comunicare direttamente con il bus CAN della macchina.",
-        "Ho effettuato ricerche su quale database utilizzare per il nostro sistema di telemetria leggendo documentazione ed effettuando simulazioni per trovare la soluzione migliore per le nostre esigenze.",
+        "Ho effettuato ricerche su quale database utilizzare per il nostro sistema di telemetria leggendo documentazione ed effettuando simulazioni per trovare la soluzione migliore per le nostre esigenze, documentandole in un report e presentandolo al team.",
         "Ho progettato e implementato il sistema che permette al sistema di telemetria di comunicare con il database dei segnali dei sensori. Salva i dati in tempo reale e permette di recuperare gli ultimi dati in caso di incidente."
       ],
       "skills": [
@@ -193,7 +192,7 @@
   "languages": [
     {
       "language": "Inglese",
-      "fluency": "C1"
+      "fluency": "B2"
     },
     {
       "language": "Italiano",
@@ -257,10 +256,9 @@
     },
     {
       "name": "Healthcheck My Server",
-      "isActive": true,
+      "isActive": false,
       "description": "Servizio di healthcheck per monitorare l'uptime del server. Notifica quando il server non è raggiungibile e quando si avvia.",
       "url": "https://github.com/radix54/healthcheck-my-server",
-      "github": "https://github.com/radix54/healthcheck-my-server",
       "highlights": [
         "Python",
         "Infrastruttura dei Server",

@@ -65,19 +65,22 @@ const profilesInfo = profiles.map(({ network, url }) => {
 
 <footer id="normal-footer" class="no-print flex flex-col gap-2">
 	<div>
-		{t("footer.pressPrefix")} <kbd>Ctrl</kbd> + <kbd>K</kbd> {t("footer.pressSuffix")}
+		{t("footer.pressPrefix")} <kbd id="palette-modifier">Ctrl</kbd> + <kbd>K</kbd> {t("footer.pressSuffix")}
 	</div>
 </footer>
 
-<div class="footer-button no-print">
+<button type="button" class="footer-button no-print" aria-label={t("footer.openPalette")}>
 	<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-command" width="32" height="32" viewBox="0 0 24 24" stroke-width="1.5" stroke="#777" fill="none" stroke-linecap="round" stroke-linejoin="round">
 		<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
 		<path d="M7 9a2 2 0 1 1 2 -2v10a2 2 0 1 1 -2 -2h10a2 2 0 1 1 -2 2v-10a2 2 0 1 1 2 2h-10"></path>
 	</svg>
-</div>
+</button>
 
 <div
 	id="hotkeypad"
+	role="dialog"
+	aria-modal="true"
+	aria-label={t("footer.searchPlaceholder")}
 	data-placeholder={t("footer.searchPlaceholder")}
 	data-info={JSON.stringify(profilesInfo)}
 	data-print-label={t("footer.printResume")}
@@ -103,6 +106,9 @@ const profilesInfo = profiles.map(({ network, url }) => {
 		if (!hotkeypadElement) return;
 
 		const hotkeypad = new HotKeyPad();
+		const modifier = document.getElementById("palette-modifier");
+		if (modifier) modifier.textContent = hotkeypad.activationKey;
+
 		const info = hotkeypad.instance.getAttribute("data-info") ?? "[]";
 		const parsedInfo = JSON.parse(info) as Info[];
 		const printLabel = hotkeypad.instance.getAttribute("data-print-label") ?? "CV";
@@ -138,6 +144,11 @@ const profilesInfo = profiles.map(({ network, url }) => {
 			},
 			...data,
 		]);
+
+		// HotKeyPad renders its key hints in a <footer> and its group titles as <h4>.
+		// Inside the dialog they are a plain group and the top-level headings.
+		hotkeypad.instance.querySelector("footer")?.setAttribute("role", "group");
+		hotkeypad.instance.querySelectorAll("h4").forEach((title) => title.setAttribute("aria-level", "2"));
 
 		const footerButtons = document.querySelectorAll(".footer-button");
 		footerButtons.forEach((button) => {
@@ -204,6 +215,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
 
 	footer {
 		background-color: var(--color-button-accent);
+		color: var(--color-text-inverted);
 		position: fixed;
 		bottom: 0px;
 		width: 100%;
@@ -220,31 +232,28 @@ const profilesInfo = profiles.map(({ network, url }) => {
 	}
 
 	kbd {
-		background-color: var(--color-muted);
+		background-color: var(--color-fill);
+		color: var(--color-text-base);
 		border-radius: 4px;
 		padding: 2px 4px;
 		font-size: 12px;
 	}
 
+	/* Built from the site's theme tokens, so the palette follows the selected
+	   theme rather than the operating system's color scheme. */
 	#hotkeypad {
-		--hotkeypad-bg-kbd: var(--color-muted);
+		--hotkeypad-bg-kbd: var(--color-button-muted);
 		--hotkeypad-bg-backdrop: var(--color-fill);
 		--hotkeypad-bg-container: var(--color-fill);
-		--hotkeypad-bg-item-hover: color-mix(in srgb, var(--color-text-base) 20%, transparent);
-		--hotkeypad-border-container: var(--color-muted);
-		--hotkeypad-border-container-hover: var(--color-fill);
-		--hotkeypad-fg-muted: var(--color-muted);
+		--hotkeypad-bg-item-hover: color-mix(in srgb, var(--color-accent) 12%, var(--color-fill));
+		--hotkeypad-border-container: color-mix(in srgb, var(--color-text-base) 20%, var(--color-fill));
+		--hotkeypad-border-container-hover: color-mix(in srgb, var(--color-text-base) 40%, var(--color-fill));
+		--hotkeypad-fg-muted: var(--color-text-base);
 	}
 
-	@media (prefers-color-scheme: dark) {
-		#hotkeypad {
-			--hotkeypad-bg-kbd: var(--color-muted);
-			--hotkeypad-bg-backdrop: var(--color-fill);
-			--hotkeypad-bg-container: var(--color-fill);
-			--hotkeypad-bg-item-hover: color-mix(in srgb, var(--color-accent) 10%, transparent);
-			--hotkeypad-border-container: var(--color-muted);
-			--hotkeypad-border-container-hover: var(--color-fill);
-			--hotkeypad-fg-muted: var(--color-text-base);
-		}
+	/* HotKeyPad declares `fit-content` followed by `-moz-fit-content`, and the CSS
+	   minifier keeps only the latter, which squashes the key labels in Chromium. */
+	#hotkeypad :global([data-hotkey] div span) {
+		width: auto;
 	}
 </style>

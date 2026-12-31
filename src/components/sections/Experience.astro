@@ -1,6 +1,6 @@
 ---
 import Section from "../Section.astro"
-import { getCV, getLang, useTranslations } from "@/i18n/utils"
+import { formatMonthYear, getCV, getLang, useTranslations } from "@/i18n/utils"
 
 import HTML from "@/icons/HTML.astro"
 import CSS from "@/icons/CSS.astro"
@@ -72,22 +72,19 @@ const { work } = getCV(lang)
 <Section className={Astro.props.className} title={t("section.experience")}>
   <ul class="flex flex-col">
     {work.map(({ name, startDate, endDate, position, summary, responsibilities, achievements, url, skills, location, location_type }) => {
-      const startYear = new Date(startDate).getFullYear()
-      const endYear = endDate != null ? new Date(endDate).getFullYear() : t("common.present")
-
       return (
         <li class="relative print:py-2">
           <div class="group relative grid pb-1 print:pb-0 transition-all print:grid-cols-1 print:gap-1 sm:grid-cols-12 sm:gap-8 md:gap-6 lg:hover:!opacity-100 ">
             <header class="relative mt-1 text-xs font-semibold sm:col-span-2">
-              <time datetime={startDate} data-title={startDate}>{startYear}</time> - <time datetime={endDate} data-title={endDate}>{endYear}</time>
+              <time class="whitespace-nowrap" datetime={startDate}>{formatMonthYear(startDate, lang)}</time> – {endDate ? <time class="whitespace-nowrap" datetime={endDate}>{formatMonthYear(endDate, lang)}</time> : <span class="whitespace-nowrap">{t("common.present")}</span>}
             </header>
             <div class="relative flex flex-col pb-6 print:pb-0 before:-ml-6 sm:col-span-10 before:w-px print:before:hidden before:absolute before:bg-skin-muted before:opacity-30 before:h-full before:mt-2">
             <div class="absolute w-2 h-2 bg-skin-muted rounded-full mt-2 -translate-x-[1.71rem] ring print:hidden ring-skin-fill"></div>
               <h3>
-                <div class="inline-flex items-center text-lg print:text-base leading-tight group/link focus-visible:text-amber-500" aria-label="{position} - {company}">
+                <div class="inline-flex items-center text-lg print:text-base leading-tight group/link focus-visible:text-amber-500">
                   <span>{position} <span>@</span> 
                   {url ? (
-                    <a class="text-skin-hue" href={url} title={t("common.view", { name })} target="_blank">{name}</a>
+                    <a class="text-skin-hue underline decoration-dotted decoration-1 underline-offset-[5px]" href={url} title={t("common.view", { name })} target="_blank">{name}</a>
                   ) : (
                     <span>{name}</span>
                   )}
@@ -122,7 +119,8 @@ const { work } = getCV(lang)
                   </div>
                 )}
 
-                {(responsibilities || achievements) &&  (
+                {(responsibilities || achievements) && (
+                <>
                 <div class="md:after:from-skin-fill dark:md:after:to-skin-fill/0  flex relative flex-col max-sm:!h-auto print:!h-auto gap-4 print:gap-2 md:after:bg-gradient-to-t md:after:absolute md:after:bottom-0 md:after:w-full print:after:hidden md:after:h-12 md:after:content-[''] " :class="expanded ? 'after:hidden' : ''" x-show="expanded" x-collapse.min.50px>
                 {responsibilities && (
                   <div class="flex flex-col gap-1">
@@ -147,24 +145,26 @@ const { work } = getCV(lang)
                 )}
                 </div>
                 
-                <button @click="expanded = ! expanded" class="print:hidden group/more w-fit cursor-pointer items-center justify-center gap-1.5 text-xs underline text-skin-muted transition-all hover:text-skin-base flex">
+                <button type="button" @click="expanded = ! expanded" :aria-expanded="expanded" class="max-sm:hidden print:hidden group/more w-fit cursor-pointer items-center justify-center gap-1.5 text-xs underline text-skin-muted transition-all hover:text-skin-base flex">
                   <span x-text={`expanded ? ${JSON.stringify(t("common.showLess"))} : ${JSON.stringify(t("common.showMore"))}`}>{t("common.showMore")}</span>
                   <svg class="w-4 h-4 group-hover/more:translate-y-0.5 duration-200 ease-out" :class="{ 'rotate-180': expanded }" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
+                </>
+                )}
 
-
-                <ul class="flex print:hidden flex-wrap gap-2 [&>li>svg]:size-5 [&>li>svg]:shrink-0" aria-label={t("experience.technologies")}>
-                  {skills && skills.map(skill => {
+                {skills && skills.length > 0 && (
+                <ul class="flex print:hidden flex-wrap gap-2 [&>li_svg]:size-5 [&>li_svg]:shrink-0" aria-label={t("experience.technologies")}>
+                  {skills.map(skill => {
                     const iconName = skill === "Next.js" ? "Next" : skill
                     const Icon = SKILLS_ICONS[iconName]
                     return (
-                      <li class="bg-skin-button-accent/20 border-skin-hue/20 text-skin-hue print:p-0 print:bg-transparent print:text-zinc-800 flex gap-1 items-center border-solid print:border-none border rounded-md px-2 py-0.5 text-xs">
-                        {Icon && <Icon />} <span>{skill}</span>
+                      <li class="bg-skin-button-accent/10 border-skin-hue/20 text-skin-hue print:p-0 print:bg-transparent print:text-zinc-800 flex gap-1 items-center border-solid print:border-none border rounded-md px-2 py-0.5 text-xs">
+                        {Icon && <span class="contents" aria-hidden="true"><Icon /></span>} <span>{skill}</span>
                       </li>
                     )
                   })}
                 </ul>
-)}
+                )}
               </div>
             </div>
         </div>

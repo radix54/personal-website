@@ -1,0 +1,22 @@
+---
+import Section from "../Section.astro";
+import { getCV, getLang, useTranslations } from "@/i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { languages } = getCV(lang);
+---
+
+{
+	languages.length > 0 && (
+		<Section className={Astro.props.className} title={t("section.languages")}>
+			<ul class="flex flex-wrap gap-x-8 gap-y-2 text-sm print:flex-col">
+				{languages.map(({ language, fluency }) => (
+					<li>
+						{language} <span class="text-skin-muted">– {fluency}</span>
+					</li>
+				))}
+			</ul>
+		</Section>
+	)
+}
