@@ -76,7 +76,7 @@ export const ui: Record<Lang, UIDict> = {
 		"experience.achievements": "Achievements",
 		"experience.technologies": "Technologies used",
 
-		"hero.visitProfile": "Visit {name} profile on {network}",
+		"hero.visitProfile": "Visit {name}'s profile on {network}",
 		"hero.callPhone": "Call {name} at {phone}",
 		"hero.copied": "Copied!",
 
@@ -85,7 +85,7 @@ export const ui: Record<Lang, UIDict> = {
 		"footer.pressPrefix": "Press",
 		"footer.pressSuffix": "to open the command palette.",
 		"footer.printResume": "Download CV",
-		"footer.searchPlaceholder": "Search Command",
+		"footer.searchPlaceholder": "Search commands",
 		"footer.visitNetwork": "Visit {network}",
 		"footer.social": "Social",
 		"footer.actions": "Actions",

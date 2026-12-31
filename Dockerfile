@@ -2,7 +2,7 @@ FROM node:26-alpine AS builder
 WORKDIR /app
 # Copy src and package.json to the container
 COPY . /app
-# Setup node
+# Set up Node
 RUN npm install
 # Build Astro project
 RUN npm run build

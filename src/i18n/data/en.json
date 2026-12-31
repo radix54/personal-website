@@ -5,7 +5,7 @@
     "email": "radicelorenzo@libero.it",
     "phone": "+39 340 122 6028",
     "url": "https://radicelorenzo.eu",
-    "summary": "Currently I am a Computer Science Master Student at University of Trento specializing in Cybersecurity. Official team member of E-Agle Trento Racing Team, where I work as Telemetry Technician.",
+    "summary": "Currently I am a Computer Science Master's student at the University of Trento, specializing in Cybersecurity. I am an official member of the E-Agle Trento Racing Team, where I work as a Telemetry Technician.",
     "location": {
       "address": "",
       "postalCode": "22030",
@@ -22,16 +22,16 @@
       "location": "Trento, Italy",
       "url": "https://eagletrt.it",
       "startDate": "2025-11-19",
-      "summary": "Proud official member of the E-Agle Trento Racing Team, an only student university team, which designs, builds and races a single-seater electric car in the Formula SAE competitions.",
+      "summary": "Proud official member of the E-Agle Trento Racing Team, a student-only university team, which designs, builds and races a single-seater electric car in Formula SAE competitions.",
       "highlights": [
-        "I worked a year as Telemetry Technician in the E-Agle Trento Racing Team, developing the in-house self-made telemetry system which allows the team to monitor the car's signals in real-time during the tests and races."
+        "I have worked for a year as a Telemetry Technician in the E-Agle Trento Racing Team, developing the in-house telemetry system which allows the team to monitor the car's signals in real time during the tests and races."
       ],
       "achievements": [
-        "I researched and documented a function optimization which allows the telemetry system to significantly improve the deserialization of the messages received from the car.",
+        "I researched and documented a function optimization which significantly improves the telemetry system's deserialization of the messages received from the car.",
         "I configured from scratch the Raspberry Pi 5 on which the telemetry system runs, installing and configuring the operating system and all the necessary software packages.",
-        "I made a fully working SPI to CAN overlay on a Raspberry Pi 5 to allow the telemtry system to communicate directly to with the CAN bus of the car.",
-        "I researched which database to use for our Telemetry system, reading documentation and running simulations to find the best solution for our needs, documenting it in a report and presenting it to the team.",
-        "I designed and implement the system which allows the telemetry system to communicate with the database of sensor's signals. It saves data in real-time and allows to retrieve the last data in case of accidents."
+        "I made a fully working SPI to CAN overlay on a Raspberry Pi 5 to allow the telemetry system to communicate directly with the CAN bus of the car.",
+        "I researched which database to use for our telemetry system, reading documentation and running simulations to find the best solution for our needs, documenting it in a report and presenting it to the team.",
+        "I designed and implemented the system which allows the telemetry system to communicate with the database of sensor signals. It saves data in real time and allows the latest data to be retrieved in case of accidents."
       ],
       "skills": [
         "Python",
@@ -50,9 +50,9 @@
       "url": "https://www.uniweb.it/",
       "startDate": "2025-06-03",
       "endDate": "2025-09-10",
-      "summary": "Managing a Cybersecurity Platform and Risk Management Activities. SGBox SIEM configuration and managment with integration of data sources and data correlation to analyze cyberattacks on a high-availability network infrastructure based on a VMware virtualization environment.Acquisition of expertise in data collection and event correlation on an innovative Security Information and Event Management system.Vulnerability Scans on a variety of hosts with Qualys and Greenbone.",
+      "summary": "Managed a Cybersecurity Platform and performed Risk Management activities. Handled SGBox SIEM configuration and management, with integration of data sources and data correlation to analyze cyberattacks on a high-availability network infrastructure based on a VMware virtualization environment. Acquired expertise in data collection and event correlation on an innovative Security Information and Event Management system. Performed vulnerability scans on a variety of hosts with Qualys and Greenbone.",
       "achievements": [
-        "I configured and managed the SGBox SIEM platform, integrating various data sources and implementing data correlation techniques to analyze cyberattacks on a production industrial environment.",
+        "I configured and managed the SGBox SIEM platform, integrating various data sources and implementing data correlation techniques to analyze cyberattacks on an industrial production environment.",
         "I acquired expertise in data collection and event correlation on an innovative Security Information and Event Management system.",
         "I conducted vulnerability scans on a variety of hosts using Qualys and Greenbone, identifying potential security risks and providing recommendations for mitigation."
       ],
@@ -70,10 +70,10 @@
       "url": "https://www.uninsubria.it/",
       "startDate": "2025-02",
       "endDate": "2025-07",
-      "summary": "Tutoring activity for the CyberChallenge.IT 2025 course at the University of Insubria. I'm the winner of the CyberChallenge.IT 2024 local competition and  I took part in the national competition in Turin with 5 other students, representing the University of Insubria. After this successful experience, I was chosen as a mentor for the following edition of the academic course.",
+      "summary": "Tutoring activity for the CyberChallenge.IT 2025 course at the University of Insubria. I won the CyberChallenge.IT 2024 local competition and took part in the national competition in Turin with 5 other students, representing the University of Insubria. After this successful experience, I was chosen as a mentor for the following edition of the academic course.",
       "achievements": [
-        "I held a lecture about Docker and Networking for the CyberChallenge.IT 2025 course at the University of Insubria.",
-        "I helped in variuos exercise activities about Capture The Flag (CTF) challenges"
+        "I gave a lecture about Docker and Networking for the CyberChallenge.IT 2025 course at the University of Insubria.",
+        "I helped with various exercise sessions on Capture The Flag (CTF) challenges."
       ],
       "skills": [
         "Wireshark",
@@ -104,7 +104,7 @@
       "location": "Trento, Italy",
       "url": "https://www.unitn.it/",
       "area": "Computer Science",
-      "studyType": "Master Degree",
+      "studyType": "Master's Degree",
       "startDate": "2025-09-10",
       "courses": [
         "145777 - Applied Cryptography",
@@ -132,7 +132,7 @@
       "location": "Como, Italy",
       "url": "https://www.uninsubria.it",
       "area": "Computer Science",
-      "studyType": "Bachelor Degree",
+      "studyType": "Bachelor's Degree",
       "startDate": "2022-09-15",
       "endDate": "2025-10-17",
       "score": "105/110",
@@ -171,7 +171,7 @@
       "location": "Milano, Italy",
       "url": "https://www.polimi.it",
       "area": "Computer Science Engineering",
-      "studyType": "Bachelor Degree",
+      "studyType": "Bachelor's Degree",
       "startDate": "2021-09-15",
       "endDate": "2022-07"
     },
@@ -204,7 +204,7 @@
     {
       "name": "Influx Logger",
       "isActive": true,
-      "description": "Influx Logger is a middleware beetween Telemetry and Influx which main purpose is to log data in the database",
+      "description": "Influx Logger is a middleware between Telemetry and Influx, whose main purpose is to log data in the database.",
       "url": "https://github.com/eagletrt/influx-logger",
       "github": "https://github.com/eagletrt/influx-logger",
       "highlights": [
@@ -218,7 +218,7 @@
     {
       "name": "Ed-DSA",
       "isActive": true,
-      "description": "EdDSA algorithm Go implementation",
+      "description": "Go implementation of the EdDSA algorithm.",
       "url": "https://github.com/radix54/ed-dsa",
       "github": "https://github.com/radix54/ed-dsa",
       "highlights": [
@@ -230,7 +230,7 @@
     {
       "name": "RC4",
       "isActive": true,
-      "description": "Rivest Cipher 4 Go implementation",
+      "description": "Go implementation of Rivest Cipher 4.",
       "url": "https://github.com/radix54/rc4",
       "github": "https://github.com/radix54/rc4",
         "highlights": [
@@ -242,7 +242,7 @@
     {
       "name": "SHA3",
       "isActive": true,
-      "description": "SHA-3 Go Implementation",
+      "description": "Go implementation of SHA-3.",
       "url": "https://github.com/radix54/sha3",
       "github": "https://github.com/radix54/sha3",
       "highlights": [
@@ -266,7 +266,7 @@
     {
       "name": "Distributed Systems Project",
       "isActive": true,
-      "description": "Distributed System project for the University of Trento course.",
+      "description": "Distributed Systems project for the University of Trento course.",
       "url": "https://github.com/radix54/distributed-systems-project",
       "github": "https://github.com/radix54/distributed-systems-project",
       "highlights": [
@@ -279,7 +279,7 @@
     {
       "name": "CPU_Stress",
       "isActive": true,
-      "description": "A program to stress a CPU as much as possible",
+      "description": "A program to stress a CPU as much as possible.",
       "url": "https://github.com/radix54/cpu-stress",
       "github": "https://github.com/radix54/cpu-stress",
       "highlights": [
@@ -290,7 +290,7 @@
     {
       "name": "GPU_Stress",
       "isActive": false,
-      "description": "A program to stress NVIDIA GPU as much as possible",
+      "description": "A program to stress an NVIDIA GPU as much as possible.",
       "url": "https://github.com/radix54/gpu-stress",
       "github": "https://github.com/radix54/gpu-stress",
       "highlights": [
