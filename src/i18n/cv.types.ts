@@ -23,7 +23,7 @@ export interface CV {
 
 /** Data shared by every locale and stored in `data/common.json`. */
 export interface CommonCV {
-  basics: Pick<Basics, "name" | "image" | "email" | "phone" | "url" | "theme" | "profiles">;
+  basics: Pick<Basics, "name" | "email" | "phone" | "url" | "theme" | "profiles">;
   certificates: Array<Hideable<Certificates>>;
   skills: Array<Hideable<Skills>>;
   interests: Array<Hideable<Interests>>;
@@ -47,7 +47,6 @@ export type Theme = "default" | "blue" | "red" | "green" | "cyber" | string;
 interface Basics {
   name: string;
   label: string;
-  image: string;
   email: string;
   phone: string;
   url: string;
@@ -147,7 +146,7 @@ type Language =
   | "Spanish"
   | "English"
   | "German"
-  | "France"
+  | "French"
   | "Italian"
   | "Korean"
   | "Portuguese"

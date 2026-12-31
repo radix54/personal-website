@@ -1,4 +1,4 @@
-import { defaultLang, getLang } from "./config";
+import { defaultLang, getLang, type Lang } from "./config";
 import { ui, type UIKey } from "./ui";
 
 export { getLang, isLang, languages, locales, defaultLang, type Lang } from "./config";
@@ -12,6 +12,22 @@ export function getAssetUrl(path: string): string {
 
 	const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 	return `${base}${path.replace(/^\/+/, "")}`;
+}
+
+/**
+ * Format a CV date (`YYYY-MM` or `YYYY-MM-DD`) as a short month and year,
+ * e.g. "Jun 2025" / "Giu 2025". Date-only strings are parsed as UTC, so they
+ * are formatted as UTC too: otherwise the month could shift with the build
+ * machine's time zone.
+ */
+export function formatMonthYear(date: string, lang: Lang): string {
+	const formatted = new Intl.DateTimeFormat(lang, {
+		month: "short",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(date));
+
+	return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
 /**

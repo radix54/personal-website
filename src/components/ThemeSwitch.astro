@@ -17,7 +17,7 @@ const themes = [
 		class="group inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-skin-base ring-1 ring-skin-muted transition-all hover:ring-skin-hue focus:outline-none focus:ring-2 focus:ring-skin-hue"
 		@click="open = !open"
 		@keydown.escape.window="open = false"
-		aria-haspopup="listbox"
+		aria-expanded="false"
 		:aria-expanded="open"
 	>
 		<span class="theme-icon transition-transform duration-300 ease-in-out group-hover:scale-105" :class="{ 'scale-105': open }">
@@ -44,6 +44,7 @@ const themes = [
 				<line x1="12" x2="12" y1="17" y2="21"></line>
 			</svg>
 		</span>
+		<span class="sr-only">{t("theme.label")}</span>
 		<span x-text="themes.find(t => t.value === currentTheme)?.label" class="hidden sm:inline"></span>
 		<svg class="h-4 w-4 transition-transform duration-200" :class="{ 'rotate-180': open }" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
 			<path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
@@ -60,7 +61,6 @@ const themes = [
 		x-transition:leave-end="transform opacity-0 scale-95"
 		@click.away="open = false"
 		class="absolute left-0 z-50 mt-2 w-40 origin-top-left rounded-lg bg-skin-fill shadow-lg ring-1 ring-skin-muted focus:outline-none"
-		role="listbox"
 		x-cloak
 	>
 		<div class="py-1">
@@ -70,8 +70,7 @@ const themes = [
 					class="group flex w-full items-center gap-3 px-4 py-2 text-sm text-skin-base transition-colors hover:bg-skin-button-muted"
 					:class={`{ 'bg-skin-button-muted text-skin-hue': currentTheme === '${theme.value}' }`}
 					@click={`selectTheme('${theme.value}')`}
-					role="option"
-					:aria-selected={`currentTheme === '${theme.value}'`}
+					:aria-pressed={`currentTheme === '${theme.value}'`}
 				>
 					<span class="flex h-5 w-5 items-center justify-center transition-transform duration-200 group-hover:scale-110">
 						{theme.icon === "sun" && (

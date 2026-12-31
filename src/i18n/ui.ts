@@ -21,6 +21,7 @@ type UIDict = {
 	"section.projects": string;
 	"section.skills": string;
 	"section.certificates": string;
+	"section.languages": string;
 
 	"common.present": string;
 	"common.view": string;
@@ -35,17 +36,20 @@ type UIDict = {
 	"hero.visitProfile": string;
 	"hero.callPhone": string;
 	"hero.copied": string;
+	"hero.copyEmail": string;
 
 	"projects.viewRepo": string;
 
 	"footer.pressPrefix": string;
 	"footer.pressSuffix": string;
+	"footer.openPalette": string;
 	"footer.printResume": string;
 	"footer.searchPlaceholder": string;
 	"footer.visitNetwork": string;
 	"footer.social": string;
 	"footer.actions": string;
 
+	"theme.label": string;
 	"theme.system": string;
 	"theme.light": string;
 	"theme.dark": string;
@@ -65,6 +69,7 @@ export const ui: Record<Lang, UIDict> = {
 		"section.projects": "Projects",
 		"section.skills": "Skills",
 		"section.certificates": "Certificates",
+		"section.languages": "Languages",
 
 		"common.present": "Present",
 		"common.view": "View {name}",
@@ -76,20 +81,23 @@ export const ui: Record<Lang, UIDict> = {
 		"experience.achievements": "Achievements",
 		"experience.technologies": "Technologies used",
 
-		"hero.visitProfile": "Visit {name} profile on {network}",
+		"hero.visitProfile": "Visit {name}'s profile on {network}",
 		"hero.callPhone": "Call {name} at {phone}",
 		"hero.copied": "Copied!",
+		"hero.copyEmail": "Copy email address",
 
 		"projects.viewRepo": "View {name} repository on GitHub",
 
 		"footer.pressPrefix": "Press",
 		"footer.pressSuffix": "to open the command palette.",
+		"footer.openPalette": "Open the command palette",
 		"footer.printResume": "Download CV",
-		"footer.searchPlaceholder": "Search Command",
+		"footer.searchPlaceholder": "Search commands",
 		"footer.visitNetwork": "Visit {network}",
 		"footer.social": "Social",
 		"footer.actions": "Actions",
 
+		"theme.label": "Change theme",
 		"theme.system": "System",
 		"theme.light": "Light",
 		"theme.dark": "Dark",
@@ -105,6 +113,7 @@ export const ui: Record<Lang, UIDict> = {
 		"section.projects": "Progetti",
 		"section.skills": "Competenze",
 		"section.certificates": "Certificazioni",
+		"section.languages": "Lingue",
 
 		"common.present": "Presente",
 		"common.view": "Vedi {name}",
@@ -119,17 +128,20 @@ export const ui: Record<Lang, UIDict> = {
 		"hero.visitProfile": "Visita il profilo {network} di {name}",
 		"hero.callPhone": "Chiama {name} al numero {phone}",
 		"hero.copied": "Copiato!",
+		"hero.copyEmail": "Copia l'indirizzo email",
 
 		"projects.viewRepo": "Vedi la repository di {name} su GitHub",
 
 		"footer.pressPrefix": "Premi",
 		"footer.pressSuffix": "per aprire la palette dei comandi.",
+		"footer.openPalette": "Apri la palette dei comandi",
 		"footer.printResume": "Download CV",
 		"footer.searchPlaceholder": "Cerca comando",
 		"footer.visitNetwork": "Visita {network}",
 		"footer.social": "Social",
 		"footer.actions": "Azioni",
 
+		"theme.label": "Cambia tema",
 		"theme.system": "Sistema",
 		"theme.light": "Chiaro",
 		"theme.dark": "Scuro",

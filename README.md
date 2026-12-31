@@ -26,15 +26,15 @@ theme switching, language switching, and print stylesheet.
 - [Tailwind CSS](https://tailwindcss.com/) — utility-first styling
 - [Alpine.js](https://alpinejs.dev/) — small client-side interactions
 - [TypeScript](https://www.typescriptlang.org/) — type checking
-- [HotKeyPad](https://github.com/nicosommi/hotkeypad) — command palette
+- [HotKeyPad](https://github.com/jesubohr/hotkeypad) — command palette
 
 ## Requirements
 
-- Node.js 18 or newer
-- npm or pnpm
+- Node.js 22.23.4 or newer
+- npm
 
-The repository includes a `pnpm-lock.yaml`, so pnpm is the preferred package
-manager. The scripts also work with npm.
+`package-lock.json` is the only lockfile. The deployment workflow and the Docker
+image both install from it with `npm ci`.
 
 ## Local development
 
@@ -43,13 +43,13 @@ Clone the repository and install dependencies:
 ```bash
 git clone https://github.com/radix54/personal-website.git
 cd personal-website
-pnpm install
+npm install
 ```
 
 Start the development server:
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 Open [http://localhost:4321](http://localhost:4321) in a browser. The server
@@ -59,29 +59,20 @@ Useful commands:
 
 | Command | Description |
 | --- | --- |
-| `pnpm dev` | Start the local development server |
-| `pnpm start` | Alias for `pnpm dev` |
-| `pnpm build` | Run `astro check` and create a production build in `dist/` |
-| `pnpm preview` | Serve the generated `dist/` directory locally |
-| `pnpm astro ...` | Run an Astro CLI command |
-
-With npm, replace `pnpm` with `npm run` where appropriate:
-
-```bash
-npm install
-npm run dev
-npm run build
-npm run preview
-```
+| `npm run dev` | Start the local development server |
+| `npm start` | Alias for `npm run dev` |
+| `npm run build` | Run `astro check` and create a production build in `dist/` |
+| `npm run preview` | Serve the generated `dist/` directory locally |
+| `npm run astro -- ...` | Run an Astro CLI command |
 
 ## Repository structure
 
 ```text
 .
 ├── public/                 # Static assets served from the site root
-│   ├── favicon.svg
-│   └── photo.png
+│   └── favicon.svg
 ├── src/
+│   ├── assets/             # Images optimized at build time (profile photo)
 │   ├── components/         # Page shell, controls, and CV sections
 │   │   └── sections/       # Hero, about, experience, education, skills, etc.
 │   ├── i18n/               # Locale registry, translations, types, and CV data
@@ -92,7 +83,7 @@ npm run preview
 │   └── styles/             # Global CSS and theme variables
 ├── astro.config.mjs        # Astro, i18n, and Tailwind/Vite configuration
 ├── package.json            # Scripts and dependencies
-├── pnpm-lock.yaml          # Locked dependency versions
+├── package-lock.json       # Locked dependency versions
 └── tsconfig.json           # TypeScript configuration and `@/*` alias
 ```
 
@@ -122,7 +113,7 @@ CV content lives in [`src/i18n/data/`](./src/i18n/data/).
 Put values that are identical in every language in
 [`common.json`](./src/i18n/data/common.json), including:
 
-- name, image, email, phone, and personal URL
+- name, email, phone, and personal URL
 - social profiles
 - selected theme
 - certificates
@@ -175,7 +166,7 @@ To add a language:
 3. Create `src/i18n/data/<code>.json` with the localized CV fields.
 4. Add the language's UI translations to `src/i18n/ui.ts`.
 5. Create `src/pages/<code>/index.astro` that renders `<Home />`.
-6. Run `pnpm build` to catch missing locale data or translation keys.
+6. Run `npm run build` to catch missing locale data or translation keys.
 
 The `Record<Lang, ...>` declarations in the i18n code intentionally make
 missing language entries a TypeScript error.
@@ -210,21 +201,21 @@ preference in `localStorage`.
 ## Downloading the CV
 
 Open `/en/` or `/it/` and press `Ctrl+K`/`Cmd+K` to open the command palette.
-Select **Download CV** (also available with `Ctrl+P`) to download the
+Select **Download CV** (or press `Ctrl+P` while the palette is open) to download the
 language-specific PDF from the latest
 [CV release](https://github.com/radix54/cv/releases/latest).
 
 ## Building and deploying
 
-`pnpm build` generates a static `dist/` directory. The output can be hosted by
+`npm run build` generates a static `dist/` directory. The output can be hosted by
 any static web server or static hosting provider, such as GitHub Pages,
 Netlify, Vercel, or an object-storage website endpoint.
 
 For a local production preview:
 
 ```bash
-pnpm build
-pnpm preview
+npm run build
+npm run preview
 ```
 
 No runtime server or database is required. The public assets and generated
@@ -234,7 +225,7 @@ HTML/CSS/JavaScript are sufficient to serve the site.
 
 The project uses ideas and patterns from:
 
-- [Smilesharks](Smilesharks/dev-portfolio)
+- [Smilesharks](https://github.com/Smilesharks/dev-portfolio)
 - [Bartosz Jarocki's print-friendly CV](https://github.com/BartoszJarocki/cv)
 - [Miguel Ángel Durán's minimalist portfolio JSON](https://github.com/midudev/minimalist-portfolio-json)
 - The [JSON Resume schema](https://jsonresume.org/schema/) as inspiration for

@@ -1,11 +1,10 @@
 {
   "basics": {
     "label": "Studente di Informatica",
-    "image": "/photo.jpeg",
     "email": "radicelorenzo@libero.it",
     "phone": "+39 340 122 6028",
     "url": "https://radicelorenzo.eu",
-    "summary": "Attualmente sono uno studente di Informatica presso l'Università di Trento, specializzando in Sicurezza Informatica. Membro ufficiale di E-Agle Trento Racing Team, dove lavoro come telemetrista.",
+    "summary": "Attualmente sono uno studente di Informatica presso l'Università di Trento, con specializzazione in Sicurezza Informatica. Sono membro ufficiale di E-Agle Trento Racing Team, dove lavoro come telemetrista.",
     "location": {
       "address": "",
       "postalCode": "22030",
@@ -21,17 +20,17 @@
       "location_type": "In loco",
       "location": "Trento, Italia",
       "url": "https://eagletrt.it",
-      "startDate": "2025-11-19",
-      "summary": "Orgogliosamente membro ufficiale del E-Agle Trento Racing Team, un team universitario composto esclusivamente da studenti, che progetta, costruisce e gareggia con una monoposto elettrica nelle competizioni Formula SAE.",
+      "startDate": "2025-12",
+      "summary": "Orgogliosamente membro ufficiale di E-Agle Trento Racing Team, un team universitario composto esclusivamente da studenti, che progetta e costruisce una monoposto elettrica con cui gareggia nelle competizioni Formula SAE.",
       "highlights": [
-        "Ho lavorato un anno come Telemetry Technician nel E-Agle Trento Racing Team, sviluppando il sistema di telemetria interno che permette al team di monitorare i segnali della macchina in tempo reale durante i test e le gare."
+        "Ho lavorato per un anno come telemetrista nell'E-Agle Trento Racing Team, sviluppando il sistema di telemetria interno che permette al team di monitorare i segnali della macchina in tempo reale durante i test e le gare."
       ],
       "achievements": [
-        "I effettuato ricerche sull'ottimizzazione di una funzione che permette al sistema di telemetria di migliorare significativamente la deserializzazione dei messaggi ricevuti dalla macchina.",
+        "Ho effettuato ricerche sull'ottimizzazione di una funzione che permette al sistema di telemetria di migliorare significativamente la deserializzazione dei messaggi ricevuti dalla macchina.",
         "Ho configurato da zero il Raspberry Pi 5 su cui gira il sistema di telemetria, installando e configurando il sistema operativo e tutti i pacchetti software necessari.",
         "Ho creato un overlay SPI to CAN completamente funzionante su un Raspberry Pi 5 per permettere al sistema di telemetria di comunicare direttamente con il bus CAN della macchina.",
-        "Ho effettuato ricerche su quale database utilizzare per il nostro sistema di telemetria leggendo documentazioni e effettuando simulazioni per trovare la soluzione migliore per le nostre esigenze.",
-        "Ho progettato e implementato il sistema che permette al sistema di telemetria di comunicare con il database dei segnali dei sensori. Salva i dati in tempo reale e permette di recuperare gli ultimi in caso di incidente."
+        "Ho effettuato ricerche su quale database utilizzare per il nostro sistema di telemetria leggendo documentazione ed effettuando simulazioni per trovare la soluzione migliore per le nostre esigenze, documentandole in un report e presentandolo al team.",
+        "Ho progettato e implementato il sistema che permette al sistema di telemetria di comunicare con il database dei segnali dei sensori. Salva i dati in tempo reale e permette di recuperare gli ultimi dati in caso di incidente."
       ],
       "skills": [
         "Python",
@@ -50,7 +49,7 @@
       "url": "https://www.uniweb.it/",
       "startDate": "2025-06-03",
       "endDate": "2025-09-10",
-      "summary": "Gestion di una piattaforma di Cybersecurity e attività di Risk Management. Configurazione e gestione del SGBox SIEM con integrazione di fonti dati e correlazione dei dati per analizzare gli attacchi informatici su un'infrastruttura di rete ad alta disponibilità basata su un ambiente di virtualizzazione VMware.Acquisizione di competenze nella raccolta dei dati e nella correlazione degli eventi su un innovativo sistema di Security Information and Event Management.Scansioni di vulnerabilità su una varietà di host con Qualys e Greenbone.",
+      "summary": "Gestione di una piattaforma di Cybersecurity e attività di Risk Management. Configurazione e gestione dello SGBox SIEM con integrazione di fonti dati e correlazione dei dati per analizzare gli attacchi informatici su un'infrastruttura di rete ad alta disponibilità basata su un ambiente di virtualizzazione VMware. Acquisizione di competenze nella raccolta dei dati e nella correlazione degli eventi su un innovativo sistema di Security Information and Event Management. Scansioni di vulnerabilità su una varietà di host con Qualys e Greenbone.",
       "achievements": [
         "Ho configurato e gestito la piattaforma SGBox SIEM, integrando varie fonti di dati e implementando tecniche di correlazione dei dati per analizzare gli attacchi informatici su un ambiente industriale di produzione.",
         "Ho acquisito competenze nella raccolta dei dati e nella correlazione degli eventi su un innovativo sistema di Security Information and Event Management.",
@@ -73,7 +72,7 @@
       "summary": "Attività di tutoraggio per il corso CyberChallenge.IT 2025 presso l'Università degli Studi dell'Insubria. Sono il vincitore della competizione locale CyberChallenge.IT 2024 e ho partecipato alla competizione nazionale a Torino con altri 5 studenti, rappresentando l'Università degli Studi dell'Insubria. Dopo questa esperienza di successo, sono stato scelto come mentore per la successiva edizione del corso accademico.",
       "achievements": [
         "Ho tenuto una lezione su Docker e Networking per il corso CyberChallenge.IT 2025 presso l'Università degli Studi dell'Insubria.",
-        "Ho aiutato in varie attività di esercizio su challenge di Capture The Flag (CTF)."
+        "Ho collaborato a varie esercitazioni su sfide di Capture The Flag (CTF)."
       ],
       "skills": [
         "Wireshark",
@@ -193,7 +192,7 @@
   "languages": [
     {
       "language": "Inglese",
-      "fluency": "C1"
+      "fluency": "B2"
     },
     {
       "language": "Italiano",
@@ -208,7 +207,7 @@
     {
       "name": "Influx Logger",
       "isActive": true,
-      "description": "Influx Logger è un middleware tra Telemetry e Influx il cui scopo principale è scrivere i dati sul database",
+      "description": "Influx Logger è un middleware tra Telemetry e Influx il cui scopo principale è scrivere i dati nel database.",
       "url": "https://github.com/eagletrt/influx-logger",
       "github": "https://github.com/eagletrt/influx-logger",
       "highlights": [
@@ -222,7 +221,7 @@
     {
       "name": "Ed-DSA",
       "isActive": true,
-      "description": "Implementazione in Go di EdDSA",
+      "description": "Implementazione in Go di EdDSA.",
       "url": "https://github.com/radix54/ed-dsa",
       "github": "https://github.com/radix54/ed-dsa",
       "highlights": [
@@ -234,7 +233,7 @@
     {
       "name": "RC4",
       "isActive": true,
-      "description": "Implementazione in Go di Rivest Cipher 4",
+      "description": "Implementazione in Go di Rivest Cipher 4.",
       "url": "https://github.com/radix54/rc4",
       "github": "https://github.com/radix54/rc4",
         "highlights": [
@@ -246,7 +245,7 @@
     {
       "name": "SHA3",
       "isActive": true,
-      "description": "Implementazione in Go di SHA-3",
+      "description": "Implementazione in Go di SHA-3.",
       "url": "https://github.com/radix54/sha3",
       "github": "https://github.com/radix54/sha3",
       "highlights": [
@@ -257,10 +256,9 @@
     },
     {
       "name": "Healthcheck My Server",
-      "isActive": true,
+      "isActive": false,
       "description": "Servizio di healthcheck per monitorare l'uptime del server. Notifica quando il server non è raggiungibile e quando si avvia.",
       "url": "https://github.com/radix54/healthcheck-my-server",
-      "github": "https://github.com/radix54/healthcheck-my-server",
       "highlights": [
         "Python",
         "Infrastruttura dei Server",
@@ -283,7 +281,7 @@
     {
       "name": "CPU_Stress",
       "isActive": true,
-      "description": "Un programma per stressare al massimo una CPU",
+      "description": "Un programma per stressare al massimo una CPU.",
       "url": "https://github.com/radix54/cpu-stress",
       "github": "https://github.com/radix54/cpu-stress",
       "highlights": [
@@ -294,7 +292,7 @@
     {
       "name": "GPU_Stress",
       "isActive": true,
-      "description": "Un programma per stressare al massimo una GPU NVIDIA",
+      "description": "Un programma per stressare al massimo una GPU NVIDIA.",
       "url": "https://github.com/radix54/gpu-stress",
       "github": "https://github.com/radix54/gpu-stress",
       "highlights": [

@@ -84,7 +84,7 @@ const { skills } = getCV(lang);
 
 <Section className={Astro.props.className} title={t("section.skills")}>
 	<ul
-		class="[&>li>svg]:text-skin-hue inline-flex flex-wrap gap-6 [&>li>svg]:size-5 [&>li]:text-sm"
+		class="[&>li_svg]:text-skin-hue inline-flex flex-wrap gap-6 [&>li_svg]:size-5 [&>li]:text-sm"
 	>
 		{
 			skills.map(({ name }) => {
@@ -93,7 +93,7 @@ const { skills } = getCV(lang);
 
 				return (
 					<li class="border-skin-hue/20s bg-skin-button-accent/20s borders border-solids text-skin-muted flex items-center gap-1 rounded-md px-2 py-0.5 text-xs print:border-none print:bg-transparent print:p-0 print:text-zinc-800">
-						{Icon && <Icon />} <span>{name}</span>
+						{Icon && <span class="contents" aria-hidden="true"><Icon /></span>} <span>{name}</span>
 					</li>
 				);
 			})
