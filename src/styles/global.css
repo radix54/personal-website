@@ -18,6 +18,11 @@
   }
 }
 
+/* Alpine removes x-cloak once it starts; until then the element stays hidden */
+[x-cloak] {
+  display: none !important;
+}
+
 /* Same system font for body text and headings; Tailwind's own default omits it */
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
