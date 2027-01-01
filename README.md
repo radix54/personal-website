@@ -1,6 +1,6 @@
 # Lorenzo Radice — personal website
 
-This repository contains the source code for [radicelorenzo.com](https://radicelorenzo.com),
+This repository contains the source code for [radicelorenzo.com](https://www.radicelorenzo.com),
 a bilingual personal portfolio and printable CV.
 
 The site is built as a static Astro website. Most of the visible content is kept in
