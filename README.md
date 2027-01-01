@@ -78,7 +78,7 @@ Useful commands:
 │   ├── i18n/               # Locale registry, translations, types, and CV data
 │   │   └── data/
 │   ├── icons/              # Inline SVG Astro components
-│   ├── layouts/            # HTML document and decorative layouts
+│   ├── layouts/            # HTML document layout
 │   ├── pages/              # Locale entry points
 │   └── styles/             # Global CSS and theme variables
 ├── astro.config.mjs        # Astro, i18n, and Tailwind/Vite configuration

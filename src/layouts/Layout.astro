@@ -1,5 +1,4 @@
 ---
-import Vengeance from "@/layouts/Vengeance.astro";
 import "@/styles/global.css";
 import {
 	defaultLang,
@@ -72,8 +71,6 @@ const themeLabels = {
 				document.documentElement.classList.add(theme);
 			})();
 		</script>
-
-		<Vengeance />
 	</head>
 	<body data-theme={theme} data-theme-labels={JSON.stringify(themeLabels)} class="relative bg-skin-fill">
 		<div class="absolute top-0 -z-10 h-full w-full print:hidden">
