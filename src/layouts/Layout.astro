@@ -1,7 +1,15 @@
 ---
 import Vengeance from "@/layouts/Vengeance.astro";
 import "@/styles/global.css";
-import { getAssetUrl, getCV, getLang, useTranslations } from "@/i18n/utils";
+import {
+	defaultLang,
+	getAssetUrl,
+	getCanonicalPath,
+	getCV,
+	getLang,
+	locales,
+	useTranslations,
+} from "@/i18n/utils";
 
 interface Props {
 	title: string;
@@ -13,6 +21,8 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const { basics } = getCV(lang);
 const { summary, url, theme } = basics;
+
+const getCanonicalUrl = (code: typeof lang) => new URL(getCanonicalPath(code), Astro.site).href;
 
 // Read by the theme-selector script below so its labels are translated
 // without turning the script into an inline (non-bundled) one.
@@ -31,6 +41,10 @@ const themeLabels = {
 		<meta name="description" content={summary} />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href={getAssetUrl("/favicon.svg")} />
+
+		<link rel="canonical" href={getCanonicalUrl(lang)} />
+		{locales.map((code) => <link rel="alternate" hreflang={code} href={getCanonicalUrl(code)} />)}
+		<link rel="alternate" hreflang="x-default" href={getCanonicalUrl(defaultLang)} />
 
 		<meta property="og:url" content={url} />
 		<meta property="og:type" content="website" />

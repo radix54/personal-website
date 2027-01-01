@@ -15,6 +15,14 @@ export function getAssetUrl(path: string): string {
 }
 
 /**
+ * Path search engines should index for a language. The default language is
+ * served at both `/` and `/<code>/`, and the root is the canonical one.
+ */
+export function getCanonicalPath(lang: Lang): string {
+	return getAssetUrl(lang === defaultLang ? "/" : `/${lang}/`);
+}
+
+/**
  * Format a CV date (`YYYY-MM` or `YYYY-MM-DD`) as a short month and year,
  * e.g. "Jun 2025" / "Giu 2025". Date-only strings are parsed as UTC, so they
  * are formatted as UTC too: otherwise the month could shift with the build

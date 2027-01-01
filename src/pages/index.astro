@@ -1,5 +1,8 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
-
-return Astro.redirect(getRelativeLocaleUrl("en"), 301);
+// Site root, served at `/`. It renders the default locale directly instead of
+// redirecting: on a static host `Astro.redirect()` becomes an HTML page marked
+// `noindex`, which keeps the root out of search results.
+import Home from "@/components/Home.astro";
 ---
+
+<Home />

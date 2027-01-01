@@ -11,7 +11,7 @@ theme switching, language switching, and print stylesheet.
 
 - English and Italian pages
 - Locale-prefixed routes: `/en/` and `/it/`
-- Automatic redirect from `/` to `/en/`
+- English page also served at `/`, the canonical URL for search engines
 - Responsive portfolio layout
 - Print-friendly CV layout for browser PDF export
 - Light, dark, and system color modes
@@ -101,8 +101,10 @@ The locale pages are intentionally thin:
    styles, Alpine.js behavior, and theme initialization.
 5. Astro generates static HTML for each locale.
 
-The root [`src/pages/index.astro`](./src/pages/index.astro) exists so Astro can
-generate the redirect from `/` to `/en/`. It is not a separate homepage.
+The root [`src/pages/index.astro`](./src/pages/index.astro) renders the same
+English page as `/en/`. It is not a redirect, because Astro marks static redirect
+pages as `noindex`. Both URLs declare `/` as canonical, and the sitemap lists only
+`/` and `/it/`.
 
 ## Editing CV content
 
