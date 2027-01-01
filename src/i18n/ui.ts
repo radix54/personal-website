@@ -14,6 +14,8 @@ import type { Lang } from "./config";
  */
 type UIDict = {
 	"meta.title": string;
+	/** Search result snippet: keep it under 160 characters once filled in. */
+	"meta.description": string;
 
 	"section.about": string;
 	"section.education": string;
@@ -62,6 +64,8 @@ export type UIKey = keyof UIDict;
 export const ui: Record<Lang, UIDict> = {
 	en: {
 		"meta.title": "{name} Portfolio - {label}",
+		"meta.description":
+			"{name}: Computer Science Master's student in Cybersecurity at the University of Trento and Telemetry Technician at E-Agle Trento Racing Team.",
 
 		"section.about": "About",
 		"section.education": "Education",
@@ -106,6 +110,8 @@ export const ui: Record<Lang, UIDict> = {
 	},
 	it: {
 		"meta.title": "Portfolio di {name} - {label}",
+		"meta.description":
+			"{name}: studente di Informatica all'Università di Trento, specializzazione in Sicurezza Informatica, e telemetrista di E-Agle Trento Racing Team.",
 
 		"section.about": "Chi sono",
 		"section.education": "Istruzione",
