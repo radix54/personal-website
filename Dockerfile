@@ -1,4 +1,5 @@
-FROM node:26-alpine AS builder
+# The output is static files, so always build natively instead of under QEMU
+FROM --platform=$BUILDPLATFORM node:26-alpine AS builder
 WORKDIR /app
 # Copy src and package.json to the container
 COPY . /app
